@@ -8,15 +8,16 @@
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#101010;color:white;font-family:Arial,sans-serif}
-header{background:#191919;padding:20px;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:25px;font-weight:bold;color:#d5ae55}
+header{background:#191919;padding:18px 20px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:24px;font-weight:bold;color:#d5ae55}
 h2{padding:0 15px}
 .search{margin:15px;width:calc(100% - 30px);padding:13px;background:#252525;color:white;border:1px solid #555;border-radius:10px}
 .categories{display:flex;gap:10px;overflow:auto;padding:10px 15px}
 .categories button{background:#292929;color:white;border:0;border-radius:20px;padding:10px 16px;white-space:nowrap}
 .categories button.active{background:#d5ae55;color:black;font-weight:bold}
-.hero{margin:15px;padding:25px;background:linear-gradient(120deg,#61451b,#171717);border-radius:15px}
-.hero h1{color:#e5c16e;margin:0 0 8px}
+.hero{margin:15px;padding:22px;background:linear-gradient(120deg,#61451b,#171717);border-radius:15px}
+.hero h1{color:#e5c16e;margin:0 0 8px;font-size:24px}
+.hero p{margin:0;color:#ddd}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:15px}
 .card{background:#202020;border-radius:12px;overflow:hidden}
 .poster{height:140px;background:linear-gradient(140deg,#78552a,#222);display:grid;place-items:center;font-size:45px}
@@ -26,11 +27,22 @@ button{cursor:pointer}
 .gold{background:#d5ae55;color:black;border:0;padding:10px 14px;border-radius:8px;font-weight:bold}
 .page{display:none}
 .page.active{display:block}
-nav{position:fixed;bottom:0;left:0;right:0;background:#191919;display:flex;justify-content:space-around;padding:14px;border-top:1px solid #2b2b2b}
+nav{position:fixed;bottom:0;left:0;right:0;background:#191919;display:flex;justify-content:space-around;padding:14px;border-top:1px solid #2b2b2b;z-index:10}
 nav button{background:none;color:white;border:0;font-size:14px}
-.detail{padding:20px 15px 90px}
+.detail{padding:20px 15px 95px}
 .episode{padding:15px;background:#222;margin:10px 0;border-radius:8px;display:flex;justify-content:space-between;align-items:center}
-footer{text-align:center;color:#888;padding:25px 10px 85px}
+footer{text-align:center;color:#888;padding:25px 10px 90px}
+.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.78);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+.modal-backdrop.open{display:flex}
+.modal{width:100%;max-width:480px;background:#1b1b1b;border:1px solid #383838;border-radius:14px;overflow:hidden}
+.modal-head{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#232323}
+.modal-close{background:none;color:#fff;border:0;font-size:20px}
+.player-box{background:#000}
+video{width:100%;max-height:260px;display:block;background:#000}
+.modal-body{padding:16px}
+.modal-body h3{margin:0 0 6px;color:#e5c16e}
+.modal-body p{margin:0 0 14px;color:#bbb;font-size:13px}
+.modal-note{margin-top:10px;color:#d5ae55;font-size:12px;min-height:18px}
 </style>
 </head>
 <body>
@@ -69,6 +81,24 @@ footer{text-align:center;color:#888;padding:25px 10px 85px}
 <p style="padding:20px">مرحباً بك في Drama Plus</p>
 </section>
 
+<div class="modal-backdrop" id="playerModal" onclick="closeOnBackdrop(event)">
+<div class="modal">
+<div class="modal-head">
+<span id="modalTitle">مشغل الحلقة</span>
+<button class="modal-close" onclick="closePlayer()">✕</button>
+</div>
+<div class="player-box">
+<video id="videoPlayer" controls preload="metadata"></video>
+</div>
+<div class="modal-body">
+<h3 id="episodeHeading"></h3>
+<p id="episodeMeta"></p>
+<button class="gold" onclick="tryPlay()">▶ تشغيل الفيديو</button>
+<div class="modal-note" id="playerNote"></div>
+</div>
+</div>
+</div>
+
 <nav>
 <button onclick="showPage('home')">⌂ الرئيسية</button>
 <button onclick="showPage('favorites')">♡ المفضلة</button>
@@ -79,10 +109,10 @@ footer{text-align:center;color:#888;padding:25px 10px 85px}
 
 <script>
 const shows=[
-{id:1,name:"قصة حب",category:"رومانسي",icon:"❤️",episodes:12},
-{id:2,name:"المهمة الأخيرة",category:"أكشن",icon:"⚔️",episodes:16},
-{id:3,name:"أسرار الماضي",category:"دراما",icon:"🎭",episodes:10},
-{id:4,name:"حكاية العمر",category:"رومانسي",icon:"🌹",episodes:8}
+{id:1,name:"قصة حب",category:"رومانسي",icon:"❤️",episodes:12,duration:"45 دقيقة",videoUrl:""},
+{id:2,name:"المهمة الأخيرة",category:"أكشن",icon:"⚔️",episodes:16,duration:"50 دقيقة",videoUrl:""},
+{id:3,name:"أسرار الماضي",category:"دراما",icon:"🎭",episodes:10,duration:"40 دقيقة",videoUrl:""},
+{id:4,name:"حكاية العمر",category:"رومانسي",icon:"🌹",episodes:8,duration:"42 دقيقة",videoUrl:""}
 ];
 let category="الكل";
 let favorites=JSON.parse(localStorage.getItem("favorites")||"[]");
@@ -120,8 +150,37 @@ document.getElementById("detailContent").innerHTML=`
 <p>${s.category}</p>
 <button class="gold" onclick="toggleFavorite(${id})">${isFav?"♥ في المفضلة":"♡ إضافة للمفضلة"}</button>
 <h2>الحلقات</h2>
-${Array.from({length:s.episodes},(_,i)=>`<div class="episode"><span>الحلقة ${i+1}</span><button class="gold" onclick="alert('سيتم إضافة الفيديو المرخّص لاحقاً')">▶ مشاهدة</button></div>`).join("")}`;
+${Array.from({length:s.episodes},(_,i)=>`<div class="episode"><span>الحلقة ${i+1}</span><button class="gold" onclick="openPlayer(${s.id},${i+1})">▶ مشاهدة</button></div>`).join("")}`;
 showPage("details");
+}
+function openPlayer(showId,epNum){
+const s=shows.find(x=>x.id===showId);
+const player=document.getElementById("videoPlayer");
+document.getElementById("modalTitle").textContent=s.name;
+document.getElementById("episodeHeading").textContent=`${s.name} - الحلقة ${epNum}`;
+document.getElementById("episodeMeta").textContent=`جودة عالية HD • ${s.duration}`;
+document.getElementById("playerNote").textContent=s.videoUrl?"":"لم يُربط رابط فيديو مرخّص بعد؛ أضف رابط MP4/HLS داخل videoUrl في مصفوفة shows.";
+player.pause();
+player.src=s.videoUrl||"";
+document.getElementById("playerModal").classList.add("open");
+}
+function tryPlay(){
+const player=document.getElementById("videoPlayer");
+if(!player.src){
+document.getElementById("playerNote").textContent="أضف رابط فيديو حقيقي ومرخّص في حقل videoUrl لتشغيل الحلقة.";
+return;
+}
+player.play().catch(()=>{
+document.getElementById("playerNote").textContent="تعذر التشغيل التلقائي؛ تحقق من صلاحية الرابط أو صيغته.";
+});
+}
+function closePlayer(){
+const player=document.getElementById("videoPlayer");
+player.pause();
+document.getElementById("playerModal").classList.remove("open");
+}
+function closeOnBackdrop(e){
+if(e.target.id==="playerModal")closePlayer();
 }
 function toggleFavorite(id){
 favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];
