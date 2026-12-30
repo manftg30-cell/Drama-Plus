@@ -41,7 +41,7 @@ footer{text-align:center;color:#777;font-size:12px;padding:28px 10px}
 <section id="home" class="page active">
 <input id="search" class="search" placeholder="ابحث عن مسلسل أو فيلم..." autocomplete="off">
 <div class="categories" id="categories">
-<button class="active" data-cat="الكل">الكل</button><button data-cat="رومانسي">رومانسي</button><button data-cat="أكشن">أكشن</button><button data-cat="دراما">دراما</button><button data-cat="غموض">غموض</button>
+<button class="active" data-cat="الكل">الكل</button><button data-cat="رومانسي">رومانسي</button><button data-cat="أكشن">أكشن</button><button data-cat="دراما">دراما</button><button data-cat="غموض">غموض</button><button data-cat="تجريبي">تجريبي</button>
 </div>
 <div class="hero"><small>مرحباً بك</small><h1>اكتشف قصتك القادمة</h1><p>تصفح مكتبة Drama Plus واختر العمل الذي ترغب بمشاهدته.</p></div>
 <h2 class="section-title">المكتبة</h2><div class="grid" id="series" aria-live="polite"></div>
@@ -59,7 +59,8 @@ const shows=[
 {id:3,name:"أسرار الماضي",category:"دراما",icon:"🎭",episodes:10,duration:"40 دقيقة",color:"#3e5269",videoUrl:""},
 {id:4,name:"حكاية العمر",category:"رومانسي",icon:"🌹",episodes:8,duration:"42 دقيقة",color:"#754d62",videoUrl:""},
 {id:5,name:"ظل الحقيقة",category:"غموض",icon:"🔍",episodes:9,duration:"44 دقيقة",color:"#3d5360",videoUrl:""},
-{id:6,name:"طريق العودة",category:"دراما",icon:"🌆",episodes:12,duration:"41 دقيقة",color:"#735637",videoUrl:""}
+{id:6,name:"طريق العودة",category:"دراما",icon:"🌆",episodes:12,duration:"41 دقيقة",color:"#735637",videoUrl:""},
+{id:7,name:"Big Buck Bunny - عرض تجريبي",category:"تجريبي",icon:"🐰",episodes:1,duration:"30 ثانية",color:"#496044",videoUrl:"https://raw.githubusercontent.com/bower-media-samples/big-buck-bunny-480p-30s/master/video.mp4"}
 ];
 let category="الكل";
 let favorites=[];try{favorites=JSON.parse(localStorage.getItem("dramaPlusFavorites")||"[]")}catch(e){favorites=[]}
@@ -74,10 +75,10 @@ renderFavorites();
 $("search").addEventListener("input",render);
 $("categories").addEventListener("click",e=>{const b=e.target.closest("button[data-cat]");if(!b)return;category=b.dataset.cat;document.querySelectorAll("#categories button").forEach(x=>x.classList.toggle("active",x===b));render()});
 function showPage(id){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));$(id).classList.add("active");if(id==="favorites")renderFavorites();window.scrollTo(0,0)}
-function openShow(id){const s=shows.find(x=>x.id===id);if(!s)return;const fav=favorites.includes(id);$("detailContent").innerHTML='<button class="back" onclick="showPage(\'home\')">رجوع</button><div class="poster" style="margin-top:16px;border-radius:13px;--c1:'+s.color+'"><span class="symbol">'+s.icon+'</span><span class="poster-title">'+s.name+'</span></div><h1>'+s.name+'</h1><p style="color:#aaa">'+s.category+' • '+s.episodes+' حلقات • '+s.duration+'</p><button class="gold" onclick="toggleFavorite('+id+')">'+(fav?'♥ إزالة من المفضلة':'♡ إضافة للمفضلة')+'</button><h2 class="section-title" style="padding:0;margin-top:25px">الحلقات</h2>'+Array.from({length:s.episodes},(_,i)=>'<div class="episode"><span>الحلقة '+(i+1)+'</span><button class="gold" onclick="openPlayer('+id+','+(i+1)+')">▶ مشاهدة</button></div>').join("")+'<p class="note">ملاحظة: هذا العمل تجريبي لعرض تصميم التطبيق، ولم يُضف ملف فيديو مرخّص له بعد.</p>';showPage("details")}
+function openShow(id){const s=shows.find(x=>x.id===id);if(!s)return;const fav=favorites.includes(id);$("detailContent").innerHTML='<button class="back" onclick="showPage(\'home\')">رجوع</button><div class="poster" style="margin-top:16px;border-radius:13px;--c1:'+s.color+'"><span class="symbol">'+s.icon+'</span><span class="poster-title">'+s.name+'</span></div><h1>'+s.name+'</h1><p style="color:#aaa">'+s.category+' • '+s.episodes+' حلقات • '+s.duration+'</p><button class="gold" onclick="toggleFavorite('+id+')">'+(fav?'♥ إزالة من المفضلة':'♡ إضافة للمفضلة')+'</button><h2 class="section-title" style="padding:0;margin-top:25px">الحلقات</h2>'+Array.from({length:s.episodes},(_,i)=>'<div class="episode"><span>الحلقة '+(i+1)+'</span><button class="gold" onclick="openPlayer('+id+','+(i+1)+')">▶ مشاهدة</button></div>').join("")+'<p class="note">${s.id===7?"فيديو تجريبي مرخّص من Blender Foundation بموجب Creative Commons Attribution 3.0. المقطع مدته 30 ثانية.":"هذا العمل تجريبي لعرض تصميم التطبيق، ولم يُضف ملف فيديو مرخّص له بعد."}</p>';showPage("details")}
 function toggleFavorite(id){favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];localStorage.setItem("dramaPlusFavorites",JSON.stringify(favorites));renderFavorites();if($("details").classList.contains("active"))openShow(id)}
 function renderFavorites(){const items=shows.filter(s=>favorites.includes(s.id));$("favoriteList").innerHTML=items.length?items.map(card).join(""):'<div class="empty">لم تضف أي عمل إلى المفضلة بعد.</div>'}
-function openPlayer(id,n){const s=shows.find(x=>x.id===id);const v=$("videoPlayer");$("modalTitle").textContent=s.name;$("episodeHeading").textContent=s.name+" - الحلقة "+n;$("playerNote").textContent=s.videoUrl?"":"لا يتوفر فيديو لهذه الحلقة حالياً. يجب إضافة رابط بث تملكون حقوق استخدامه قبل تفعيل المشاهدة.";v.pause();v.removeAttribute("src");if(s.videoUrl)v.src=s.videoUrl;$("playerModal").classList.add("open")}
+function openPlayer(id,n){const s=shows.find(x=>x.id===id);const v=$("videoPlayer");$("modalTitle").textContent=s.name;$("episodeHeading").textContent=s.name+" - الحلقة "+n;$("playerNote").textContent=s.videoUrl?(s.id===7?"مقطع تجريبي من Big Buck Bunny — Blender Foundation — CC BY 3.0.":""):"لا يتوفر فيديو لهذه الحلقة حالياً. يجب إضافة رابط بث تملكون حقوق استخدامه قبل تفعيل المشاهدة.";v.pause();v.removeAttribute("src");if(s.videoUrl)v.src=s.videoUrl;$("playerModal").classList.add("open")}
 function closePlayer(){$("videoPlayer").pause();$("playerModal").classList.remove("open")}
 render();
 </script>
