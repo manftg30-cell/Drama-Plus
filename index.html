@@ -43,7 +43,7 @@ footer{text-align:center;color:#777;font-size:12px;padding:28px 10px}
 <div class="categories" id="categories">
 <button class="active" data-cat="الكل">الكل</button><button data-cat="رومانسي">رومانسي</button><button data-cat="أكشن">أكشن</button><button data-cat="دراما">دراما</button><button data-cat="غموض">غموض</button><button data-cat="تجريبي">تجريبي</button>
 </div>
-<div class="hero"><small>مرحباً بك</small><h1>اكتشف قصتك القادمة</h1><p>تصفح مكتبة Drama Plus واختر العمل الذي ترغب بمشاهدته.</p></div>
+<div class="hero"><small>مرحباً بك في النسخة التجريبية</small><h1>اكتشف قصتك القادمة</h1><p>تصفح الأعمال التجريبية. المشاهدة متاحة حالياً لمقطع Big Buck Bunny المرخّص، وستُضاف بقية الفيديوهات عند توفير حقوق عرضها.</p></div>
 <h2 class="section-title">المكتبة</h2><div class="grid" id="series" aria-live="polite"></div>
 </section>
 <section id="details" class="page"><div class="detail" id="detailContent"></div></section>
@@ -65,7 +65,7 @@ const shows=[
 let category="الكل";
 let favorites=[];try{favorites=JSON.parse(localStorage.getItem("dramaPlusFavorites")||"[]")}catch(e){favorites=[]}
 const $=id=>document.getElementById(id);
-function card(s){return '<article class="card" onclick="openShow('+s.id+')"><div class="poster" style="--c1:'+s.color+'"><span class="symbol">'+s.icon+'</span><span class="poster-title">'+s.name+'</span></div><div class="info"><b>'+s.name+'</b><div class="meta">'+s.category+' • '+s.episodes+' حلقات</div></div></article>'}
+function card(s){return '<article class="card" onclick="openShow('+s.id+')"><div class="poster" style="--c1:'+s.color+'"><span class="symbol">'+s.icon+'</span><span class="poster-title">'+s.name+'</span></div><div class="info"><b>'+s.name+'</b><div class="meta">'+s.category+' • '+(Array.isArray(s.episodes)?s.episodes.length:s.episodes)+' حلقات</div></div></article>'}
 function render(){
 const q=$("search").value.trim().toLowerCase();
 const items=shows.filter(s=>(category==="الكل"||s.category===category)&&s.name.toLowerCase().includes(q));
