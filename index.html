@@ -1,198 +1,84 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101010">
 <title>Drama Plus</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#101010;color:white;font-family:Arial,sans-serif}
-header{background:#191919;padding:18px 20px;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:24px;font-weight:bold;color:#d5ae55}
-h2{padding:0 15px}
-.search{margin:15px;width:calc(100% - 30px);padding:13px;background:#252525;color:white;border:1px solid #555;border-radius:10px}
-.categories{display:flex;gap:10px;overflow:auto;padding:10px 15px}
-.categories button{background:#292929;color:white;border:0;border-radius:20px;padding:10px 16px;white-space:nowrap}
-.categories button.active{background:#d5ae55;color:black;font-weight:bold}
-.hero{margin:15px;padding:22px;background:linear-gradient(120deg,#61451b,#171717);border-radius:15px}
-.hero h1{color:#e5c16e;margin:0 0 8px;font-size:24px}
-.hero p{margin:0;color:#ddd}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:15px}
-.card{background:#202020;border-radius:12px;overflow:hidden}
-.poster{height:140px;background:linear-gradient(140deg,#78552a,#222);display:grid;place-items:center;font-size:45px}
-.info{padding:12px}
-.info p{color:#aaa;font-size:12px;margin:6px 0 0}
-button{cursor:pointer}
-.gold{background:#d5ae55;color:black;border:0;padding:10px 14px;border-radius:8px;font-weight:bold}
-.page{display:none}
-.page.active{display:block}
-nav{position:fixed;bottom:0;left:0;right:0;background:#191919;display:flex;justify-content:space-around;padding:14px;border-top:1px solid #2b2b2b;z-index:10}
-nav button{background:none;color:white;border:0;font-size:14px}
-.detail{padding:20px 15px 95px}
-.episode{padding:15px;background:#222;margin:10px 0;border-radius:8px;display:flex;justify-content:space-between;align-items:center}
-footer{text-align:center;color:#888;padding:25px 10px 90px}
-.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.78);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
-.modal-backdrop.open{display:flex}
-.modal{width:100%;max-width:480px;background:#1b1b1b;border:1px solid #383838;border-radius:14px;overflow:hidden}
-.modal-head{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#232323}
-.modal-close{background:none;color:#fff;border:0;font-size:20px}
-.player-box{background:#000}
-video{width:100%;max-height:260px;display:block;background:#000}
-.modal-body{padding:16px}
-.modal-body h3{margin:0 0 6px;color:#e5c16e}
-.modal-body p{margin:0 0 14px;color:#bbb;font-size:13px}
-.modal-note{margin-top:10px;color:#d5ae55;font-size:12px;min-height:18px}
+:root{--gold:#d8b45e;--bg:#101010;--panel:#1d1d1d;--muted:#aaa}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font-family:Arial,sans-serif;padding-bottom:76px}
+header{position:sticky;top:0;z-index:5;background:#171717;border-bottom:1px solid #303030;padding:16px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:23px;font-weight:900;letter-spacing:1px;color:var(--gold)}.tag{font-size:11px;color:#aaa}
+.search{display:block;width:calc(100% - 30px);margin:16px 15px;padding:14px;border-radius:12px;border:1px solid #444;background:#222;color:white;font-size:15px;outline:none}
+.search:focus{border-color:var(--gold)}
+.categories{display:flex;gap:9px;overflow:auto;padding:0 15px 14px;scrollbar-width:none}.categories button{flex:none;border:0;border-radius:22px;padding:10px 17px;background:#292929;color:#eee}.categories button.active{background:var(--gold);color:#111;font-weight:bold}
+.hero{margin:4px 15px 20px;padding:23px 18px;border-radius:16px;background:linear-gradient(115deg,#60451d,#24201a 65%,#171717);border:1px solid #574522}
+.hero small{color:var(--gold)}.hero h1{margin:8px 0;font-size:25px}.hero p{margin:0;color:#ddd;font-size:14px;line-height:1.7}
+.section-title{padding:0 15px;font-size:19px;margin:20px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;padding:0 15px}
+.card{min-width:0;background:var(--panel);border:1px solid #292929;border-radius:13px;overflow:hidden;cursor:pointer}
+.poster{height:190px;display:flex;align-items:end;padding:12px;background:linear-gradient(155deg,var(--c1),#151515 85%);position:relative;isolation:isolate}
+.poster:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 70% 25%,#ffffff30,transparent 36%);z-index:-1}
+.poster .symbol{font-size:56px;position:absolute;top:35px;left:50%;transform:translateX(-50%);filter:drop-shadow(0 5px 10px #0008)}
+.poster .poster-title{font-size:16px;font-weight:bold;text-shadow:0 2px 8px #000}
+.info{padding:11px}.info b{font-size:14px}.meta{font-size:12px;color:var(--muted);margin-top:7px}
+.detail{padding:18px 15px}.back{background:#292929;color:white;border:0;border-radius:9px;padding:10px 14px}
+.episode{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px;margin:9px 0;background:#202020;border-radius:10px}
+.gold{background:var(--gold);color:#111;border:0;border-radius:8px;padding:10px 13px;font-weight:bold}
+.page{display:none}.page.active{display:block}.empty{padding:25px 15px;color:#aaa;text-align:center;grid-column:1/-1}
+nav{position:fixed;z-index:8;bottom:0;left:0;right:0;display:flex;justify-content:space-around;background:#191919;border-top:1px solid #333;padding:13px 4px}
+nav button{background:none;border:0;color:#ddd;font-size:13px}
+.modal{position:fixed;inset:0;background:#000c;display:none;align-items:center;justify-content:center;padding:16px;z-index:20}.modal.open{display:flex}
+.modal-box{width:100%;max-width:480px;background:#1c1c1c;border:1px solid #444;border-radius:14px;overflow:hidden}
+.modal-head{display:flex;justify-content:space-between;padding:13px;background:#252525}.modal-head button{background:none;border:0;color:white;font-size:20px}
+video{display:block;width:100%;max-height:260px;background:#000}.modal-body{padding:15px}.note{font-size:13px;color:var(--gold);line-height:1.7}
+footer{text-align:center;color:#777;font-size:12px;padding:28px 10px}
 </style>
 </head>
 <body>
-<header>
-<div class="logo">DRAMA PLUS</div>
-<span>🎬</span>
-</header>
-
+<header><div><div class="logo">DRAMA PLUS</div><div class="tag">عالمك للدراما والقصص</div></div><span>🎬</span></header>
 <section id="home" class="page active">
-<input class="search" id="search" placeholder="ابحث عن مسلسل..." oninput="render()">
-<div class="categories">
-<button class="active" onclick="filter('الكل',this)">الكل</button>
-<button onclick="filter('رومانسي',this)">رومانسي</button>
-<button onclick="filter('أكشن',this)">أكشن</button>
-<button onclick="filter('دراما',this)">دراما</button>
+<input id="search" class="search" placeholder="ابحث عن مسلسل أو فيلم..." autocomplete="off">
+<div class="categories" id="categories">
+<button class="active" data-cat="الكل">الكل</button><button data-cat="رومانسي">رومانسي</button><button data-cat="أكشن">أكشن</button><button data-cat="دراما">دراما</button><button data-cat="غموض">غموض</button>
 </div>
-<div class="hero">
-<h1>أهلاً بك في Drama Plus</h1>
-<p>اكتشف أحدث المسلسلات والقصص المميزة</p>
-</div>
-<h2>المسلسلات المميزة</h2>
-<div class="grid" id="series"></div>
+<div class="hero"><small>مرحباً بك</small><h1>اكتشف قصتك القادمة</h1><p>تصفح مكتبة Drama Plus واختر العمل الذي ترغب بمشاهدته.</p></div>
+<h2 class="section-title">المكتبة</h2><div class="grid" id="series" aria-live="polite"></div>
 </section>
-
-<section id="details" class="page">
-<div class="detail" id="detailContent"></div>
-</section>
-
-<section id="favorites" class="page">
-<h2>المفضلة ❤️</h2>
-<div class="grid" id="favoriteList"></div>
-</section>
-
-<section id="profile" class="page">
-<h2>حسابي</h2>
-<p style="padding:20px">مرحباً بك في Drama Plus</p>
-</section>
-
-<div class="modal-backdrop" id="playerModal" onclick="closeOnBackdrop(event)">
-<div class="modal">
-<div class="modal-head">
-<span id="modalTitle">مشغل الحلقة</span>
-<button class="modal-close" onclick="closePlayer()">✕</button>
-</div>
-<div class="player-box">
-<video id="videoPlayer" controls preload="metadata"></video>
-</div>
-<div class="modal-body">
-<h3 id="episodeHeading"></h3>
-<p id="episodeMeta"></p>
-<button class="gold" onclick="tryPlay()">▶ تشغيل الفيديو</button>
-<div class="modal-note" id="playerNote"></div>
-</div>
-</div>
-</div>
-
-<nav>
-<button onclick="showPage('home')">⌂ الرئيسية</button>
-<button onclick="showPage('favorites')">♡ المفضلة</button>
-<button onclick="showPage('profile')">♙ حسابي</button>
-</nav>
-
+<section id="details" class="page"><div class="detail" id="detailContent"></div></section>
+<section id="favorites" class="page"><h2 class="section-title">المفضلة ❤️</h2><div class="grid" id="favoriteList"></div></section>
+<section id="profile" class="page"><h2 class="section-title">حسابي</h2><p style="padding:15px;color:#bbb">أهلاً بك في Drama Plus.</p><p style="padding:0 15px;color:#888;font-size:13px">هذه نسخة أولية من التطبيق. تسجيل الحساب والمزامنة السحابية ستضاف بعد إعداد خدمات Firebase.</p></section>
+<div class="modal" id="playerModal" onclick="if(event.target.id==='playerModal')closePlayer()"><div class="modal-box"><div class="modal-head"><b id="modalTitle">مشغل الحلقة</b><button onclick="closePlayer()">✕</button></div><video id="videoPlayer" controls playsinline preload="metadata"></video><div class="modal-body"><h3 id="episodeHeading"></h3><p class="note" id="playerNote"></p></div></div></div>
+<nav><button onclick="showPage('home')">⌂ الرئيسية</button><button onclick="showPage('favorites')">♡ المفضلة</button><button onclick="showPage('profile')">♙ حسابي</button></nav>
 <footer>Drama Plus © 2026</footer>
-
 <script>
 const shows=[
-{id:1,name:"قصة حب",category:"رومانسي",icon:"❤️",episodes:12,duration:"45 دقيقة",videoUrl:""},
-{id:2,name:"المهمة الأخيرة",category:"أكشن",icon:"⚔️",episodes:16,duration:"50 دقيقة",videoUrl:""},
-{id:3,name:"أسرار الماضي",category:"دراما",icon:"🎭",episodes:10,duration:"40 دقيقة",videoUrl:""},
-{id:4,name:"حكاية العمر",category:"رومانسي",icon:"🌹",episodes:8,duration:"42 دقيقة",videoUrl:""}
+{id:1,name:"قصة حب",category:"رومانسي",icon:"❤️",episodes:12,duration:"45 دقيقة",color:"#75404c",videoUrl:""},
+{id:2,name:"المهمة الأخيرة",category:"أكشن",icon:"⚔️",episodes:16,duration:"50 دقيقة",color:"#66502e",videoUrl:""},
+{id:3,name:"أسرار الماضي",category:"دراما",icon:"🎭",episodes:10,duration:"40 دقيقة",color:"#3e5269",videoUrl:""},
+{id:4,name:"حكاية العمر",category:"رومانسي",icon:"🌹",episodes:8,duration:"42 دقيقة",color:"#754d62",videoUrl:""},
+{id:5,name:"ظل الحقيقة",category:"غموض",icon:"🔍",episodes:9,duration:"44 دقيقة",color:"#3d5360",videoUrl:""},
+{id:6,name:"طريق العودة",category:"دراما",icon:"🌆",episodes:12,duration:"41 دقيقة",color:"#735637",videoUrl:""}
 ];
 let category="الكل";
-let favorites=JSON.parse(localStorage.getItem("favorites")||"[]");
-
+let favorites=[];try{favorites=JSON.parse(localStorage.getItem("dramaPlusFavorites")||"[]")}catch(e){favorites=[]}
+const $=id=>document.getElementById(id);
+function card(s){return '<article class="card" onclick="openShow('+s.id+')"><div class="poster" style="--c1:'+s.color+'"><span class="symbol">'+s.icon+'</span><span class="poster-title">'+s.name+'</span></div><div class="info"><b>'+s.name+'</b><div class="meta">'+s.category+' • '+s.episodes+' حلقات</div></div></article>'}
 function render(){
-const q=document.getElementById("search").value.trim();
-const items=shows.filter(s=>(category==="الكل"||s.category===category)&&s.name.includes(q));
-document.getElementById("series").innerHTML=items.length?items.map(card).join(""):`<p style="padding:15px;color:#aaa">لا توجد نتائج مطابقة</p>`;
+const q=$("search").value.trim().toLowerCase();
+const items=shows.filter(s=>(category==="الكل"||s.category===category)&&s.name.toLowerCase().includes(q));
+$("series").innerHTML=items.length?items.map(card).join(""):'<div class="empty">لا توجد نتائج مطابقة. جرّب كلمة أخرى.</div>';
 renderFavorites();
 }
-function card(s){
-return `<div class="card" onclick="openShow(${s.id})">
-<div class="poster">${s.icon}</div>
-<div class="info"><b>${s.name}</b><p>${s.category} • ${s.episodes} حلقات</p></div>
-</div>`;
-}
-function filter(c,b){
-category=c;
-document.querySelectorAll(".categories button").forEach(x=>x.classList.remove("active"));
-b.classList.add("active");
-render();
-}
-function showPage(id){
-document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
-document.getElementById(id).classList.add("active");
-if(id==="favorites")renderFavorites();
-window.scrollTo(0,0);
-}
-function openShow(id){
-const s=shows.find(x=>x.id===id);
-const isFav=favorites.includes(id);
-document.getElementById("detailContent").innerHTML=`
-<button class="gold" onclick="showPage('home')">رجوع</button>
-<h1>${s.icon} ${s.name}</h1>
-<p>${s.category}</p>
-<button class="gold" onclick="toggleFavorite(${id})">${isFav?"♥ في المفضلة":"♡ إضافة للمفضلة"}</button>
-<h2>الحلقات</h2>
-${Array.from({length:s.episodes},(_,i)=>`<div class="episode"><span>الحلقة ${i+1}</span><button class="gold" onclick="openPlayer(${s.id},${i+1})">▶ مشاهدة</button></div>`).join("")}`;
-showPage("details");
-}
-function openPlayer(showId,epNum){
-const s=shows.find(x=>x.id===showId);
-const player=document.getElementById("videoPlayer");
-document.getElementById("modalTitle").textContent=s.name;
-document.getElementById("episodeHeading").textContent=`${s.name} - الحلقة ${epNum}`;
-document.getElementById("episodeMeta").textContent=`جودة عالية HD • ${s.duration}`;
-document.getElementById("playerNote").textContent=s.videoUrl?"":"لم يُربط رابط فيديو مرخّص بعد؛ أضف رابط MP4/HLS داخل videoUrl في مصفوفة shows.";
-player.pause();
-player.src=s.videoUrl||"";
-document.getElementById("playerModal").classList.add("open");
-}
-function tryPlay(){
-const player=document.getElementById("videoPlayer");
-if(!player.src){
-document.getElementById("playerNote").textContent="أضف رابط فيديو حقيقي ومرخّص في حقل videoUrl لتشغيل الحلقة.";
-return;
-}
-player.play().catch(()=>{
-document.getElementById("playerNote").textContent="تعذر التشغيل التلقائي؛ تحقق من صلاحية الرابط أو صيغته.";
-});
-}
-function closePlayer(){
-const player=document.getElementById("videoPlayer");
-player.pause();
-document.getElementById("playerModal").classList.remove("open");
-}
-function closeOnBackdrop(e){
-if(e.target.id==="playerModal")closePlayer();
-}
-function toggleFavorite(id){
-favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];
-localStorage.setItem("favorites",JSON.stringify(favorites));
-renderFavorites();
-if(document.getElementById("details").classList.contains("active"))openShow(id);
-}
-function renderFavorites(){
-const favShows=shows.filter(s=>favorites.includes(s.id));
-document.getElementById("favoriteList").innerHTML=favShows.length?favShows.map(card).join(""):`<p style="padding:15px;color:#aaa">لا توجد مفضلة بعد</p>`;
-}
+$("search").addEventListener("input",render);
+$("categories").addEventListener("click",e=>{const b=e.target.closest("button[data-cat]");if(!b)return;category=b.dataset.cat;document.querySelectorAll("#categories button").forEach(x=>x.classList.toggle("active",x===b));render()});
+function showPage(id){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));$(id).classList.add("active");if(id==="favorites")renderFavorites();window.scrollTo(0,0)}
+function openShow(id){const s=shows.find(x=>x.id===id);if(!s)return;const fav=favorites.includes(id);$("detailContent").innerHTML='<button class="back" onclick="showPage(\'home\')">رجوع</button><div class="poster" style="margin-top:16px;border-radius:13px;--c1:'+s.color+'"><span class="symbol">'+s.icon+'</span><span class="poster-title">'+s.name+'</span></div><h1>'+s.name+'</h1><p style="color:#aaa">'+s.category+' • '+s.episodes+' حلقات • '+s.duration+'</p><button class="gold" onclick="toggleFavorite('+id+')">'+(fav?'♥ إزالة من المفضلة':'♡ إضافة للمفضلة')+'</button><h2 class="section-title" style="padding:0;margin-top:25px">الحلقات</h2>'+Array.from({length:s.episodes},(_,i)=>'<div class="episode"><span>الحلقة '+(i+1)+'</span><button class="gold" onclick="openPlayer('+id+','+(i+1)+')">▶ مشاهدة</button></div>').join("")+'<p class="note">ملاحظة: هذا العمل تجريبي لعرض تصميم التطبيق، ولم يُضف ملف فيديو مرخّص له بعد.</p>';showPage("details")}
+function toggleFavorite(id){favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];localStorage.setItem("dramaPlusFavorites",JSON.stringify(favorites));renderFavorites();if($("details").classList.contains("active"))openShow(id)}
+function renderFavorites(){const items=shows.filter(s=>favorites.includes(s.id));$("favoriteList").innerHTML=items.length?items.map(card).join(""):'<div class="empty">لم تضف أي عمل إلى المفضلة بعد.</div>'}
+function openPlayer(id,n){const s=shows.find(x=>x.id===id);const v=$("videoPlayer");$("modalTitle").textContent=s.name;$("episodeHeading").textContent=s.name+" - الحلقة "+n;$("playerNote").textContent=s.videoUrl?"":"لا يتوفر فيديو لهذه الحلقة حالياً. يجب إضافة رابط بث تملكون حقوق استخدامه قبل تفعيل المشاهدة.";v.pause();v.removeAttribute("src");if(s.videoUrl)v.src=s.videoUrl;$("playerModal").classList.add("open")}
+function closePlayer(){$("videoPlayer").pause();$("playerModal").classList.remove("open")}
 render();
 </script>
-</body>
-</html>
+</body></html>
